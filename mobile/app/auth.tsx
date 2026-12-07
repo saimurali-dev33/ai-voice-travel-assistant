@@ -8,6 +8,7 @@ import { Screen } from '@/components/ui/Screen';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/hooks/useTheme';
 import { useAuth } from '@/store/auth';
+import { useSettings } from '@/store/settings';
 
 /** Email + password sign in / sign up. Guests can dismiss this and keep using the app. */
 export default function AuthScreen() {
@@ -17,12 +18,18 @@ export default function AuthScreen() {
   const [email, setEmail] = useState(''); const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false); const [msg, setMsg] = useState<string | null>(null);
 
+  // Signing in from the welcome flow should land in the app, not back on the slides.
+  const done = () => {
+    const st = useSettings.getState();
+    if (!st.onboarded) { st.completeOnboarding(); router.replace('/(tabs)'); } else router.back();
+  };
+
   const submit = async () => {
     if (!email.trim() || !password) { setMsg(t('auth.fillAll')); return; }
     setBusy(true); setMsg(null);
     try {
-      if (mode === 'in') { await signIn(email, password); router.back(); }
-      else if (await signUp(email, password)) router.back();
+      if (mode === 'in') { await signIn(email, password); done(); }
+      else if (await signUp(email, password)) done();
       else { setMsg(t('auth.checkEmail')); setMode('in'); }
     } catch (e) { setMsg((e as Error).message); } finally { setBusy(false); }
   };

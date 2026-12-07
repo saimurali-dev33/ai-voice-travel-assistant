@@ -26,7 +26,8 @@
     "s3Body": "Speak and listen in English, Telugu, Hindi, Tamil, Kannada or Malayalam.",
     "next": "Next",
     "skip": "Skip",
-    "start": "Get started"
+    "start": "Get started",
+    "welcomeTitle": "Welcome to {{name}}"
   },
   "home": {
     "morning": "Good morning",
