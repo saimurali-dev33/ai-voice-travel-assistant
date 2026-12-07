@@ -1,9 +1,12 @@
 name: CI
 
 on:
+  # Build and check every pull request that targets main, and every push to main.
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
-  pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
