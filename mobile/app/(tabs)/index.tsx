@@ -1,0 +1,102 @@
+import { Pressable, ScrollView, View } from 'react-native';
+import { router } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { CATEGORIES } from '@/constants/categories';
+import { minTouch, radius, spacing } from '@/constants/theme';
+import { Carousel } from '@/features/home/Carousel';
+import { SectionHeader } from '@/features/home/SectionHeader';
+import { PlaceMap } from '@/features/map/PlaceMap';
+import { SearchBar } from '@/features/search/SearchBar';
+import { LanguageSelector } from '@/components/LanguageSheet';
+import { Button } from '@/components/ui/Button';
+import { Chip } from '@/components/ui/Chip';
+import { Logo } from '@/components/ui/Logo';
+import { Screen } from '@/components/ui/Screen';
+import { Text } from '@/components/ui/Text';
+import { Icon } from '@/components/ui/Icon';
+import { ErrorState } from '@/components/ui/StateViews';
+import { greetingKey } from '@/hooks/useGreeting';
+import { useAsync } from '@/hooks/useAsync';
+import { useLocation } from '@/hooks/useLocation';
+import { useOnline } from '@/hooks/useOnline';
+import { useTheme } from '@/hooks/useTheme';
+import { placesApi } from '@/services/places';
+import { openPlace } from '@/services/navigation';
+import { useSettings } from '@/store/settings';
+import { usePlaces } from '@/store/places';
+import { PlaceRow } from '@/features/search/PlaceRow';
+
+export default function Home() {
+  const { t } = useTranslation(); const c = useTheme(); const lang = useSettings((s) => s.language);
+  const { coords, permission, request, locating } = useLocation(); const online = useOnline();
+  const recent = usePlaces((s) => s.recent);
+
+  const nearby = useAsync((sig) => (coords ? placesApi.nearby(coords, { lang, radius: 3000, group: 'history' }, sig).then((r) => r.results.slice(0, 12)) : Promise.resolve([])), [coords?.lat.toFixed(2), coords?.lon.toFixed(2), lang]);
+  const popular = useAsync((sig) => placesApi.popular(lang, sig).then((r) => r.results), [lang]);
+
+  return (
+    <Screen>
+      <ScrollView contentContainerStyle={{ paddingBottom: spacing.xxxl, gap: spacing.xl }} showsVerticalScrollIndicator={false}>
+        <View style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.sm, gap: spacing.lg }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}><Logo size={34} /><Text variant="heading" style={{ fontFamily: 'Fraunces_600SemiBold' }}>{t('app.name')}</Text></View>
+            <LanguageSelector />
+          </View>
+          <View>
+            <Text variant="hero">{t(greetingKey())}</Text>
+            <Text muted>{t('home.subtitle')}</Text>
+          </View>
+          {!online && <Text variant="caption" color={c.danger} accessibilityLiveRegion="polite">{t('common.offline')}</Text>}
+          <View style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center' }}>
+            <View style={{ flex: 1 }}><SearchBar onPress={() => router.push('/search')} /></View>
+            <Pressable accessibilityRole="button" accessibilityLabel={t('home.useLocation')} onPress={() => (coords ? router.push('/nearby') : request())}
+              style={{ width: minTouch + 8, height: minTouch + 8, borderRadius: radius.pill, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center' }}>
+              <Icon name={locating ? 'hourglass' : 'locate'} color={c.textOnAccent} />
+            </Pressable>
+          </View>
+        </View>
+
+        <View style={{ paddingHorizontal: spacing.lg }}>
+          {coords ? (
+            <Pressable accessibilityRole="button" accessibilityLabel={t('home.mapPreview')} onPress={() => router.push('/search')}>
+              <View pointerEvents="none"><PlaceMap places={nearby.data ?? []} user={coords} center={coords} interactive={false} style={{ height: 170, borderRadius: radius.lg }} /></View>
+            </Pressable>
+          ) : (
+            <View style={{ height: 170, borderRadius: radius.lg, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center', gap: spacing.md, padding: spacing.lg }}>
+              <Text muted style={{ textAlign: 'center' }}>{permission === 'denied' ? t('nearby.locationOffBody') : t('home.locationNeeded')}</Text>
+              <Button label={t('home.enableLocation')} icon="locate" onPress={request} variant="secondary" />
+            </View>
+          )}
+        </View>
+
+        <View>
+          <SectionHeader title={t('home.categories')} />
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: spacing.lg, gap: spacing.sm }}>
+            {CATEGORIES.map((cat) => <Chip key={cat.id} icon={cat.icon} label={t(`categories.${cat.id}`)} onPress={() => router.push({ pathname: '/nearby', params: { group: cat.id } })} />)}
+          </ScrollView>
+        </View>
+
+        {coords && (
+          <View>
+            <SectionHeader title={t('home.nearby')} />
+            {nearby.error ? <ErrorState error={nearby.error} onRetry={nearby.reload} /> :
+              !nearby.loading && !nearby.data?.length ? <Text muted style={{ paddingHorizontal: spacing.lg }}>{t('home.noNearby')}</Text> :
+              <Carousel places={nearby.data ?? []} loading={nearby.loading} enrich />}
+          </View>
+        )}
+
+        <View>
+          <SectionHeader title={t('home.popular')} />
+          {popular.error ? <ErrorState error={popular.error} onRetry={popular.reload} /> : <Carousel places={popular.data ?? []} loading={popular.loading} />}
+        </View>
+
+        {recent.length > 0 && (
+          <View style={{ paddingHorizontal: spacing.lg }}>
+            <Text variant="title" style={{ marginBottom: spacing.sm }} accessibilityRole="header">{t('home.recent')}</Text>
+            {recent.slice(0, 4).map((r) => <PlaceRow key={r.place.id} place={r.place} onPress={() => openPlace(r.place)} />)}
+          </View>
+        )}
+      </ScrollView>
+    </Screen>
+  );
+}
