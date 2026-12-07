@@ -13,7 +13,7 @@ export async function GET(req: Request) {
     const group = u.searchParams.get('group') ?? 'all';
     // Round coords (~1.1km grid... 2 decimals) so nearby users share cache entries.
     const key = `nearby:${lat.toFixed(2)},${lon.toFixed(2)}:${radius}:${group}`;
-    const raw = await cached(key, 6 * 3600, () => locationProvider.nearby(lat, lon, radius, group));
+    const raw = await cached(key, 2 * 3600, () => locationProvider.nearby(lat, lon, radius, group));
     const R = 6371, rad = (d: number) => (d * Math.PI) / 180;
     const results = raw.map((p) => {
       const a = Math.sin(rad(p.lat - lat) / 2) ** 2 + Math.cos(rad(lat)) * Math.cos(rad(p.lat)) * Math.sin(rad(p.lon - lon) / 2) ** 2;

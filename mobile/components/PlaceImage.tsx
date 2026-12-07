@@ -11,7 +11,7 @@ export function PlaceImage({ uri, style, label }: { uri?: string | null; style?:
       {uri ? (
         <Image source={{ uri }} style={{ flex: 1 }} contentFit="cover" transition={250} recyclingKey={uri} />
       ) : (
-        <LinearGradient colors={[palette.navy700, palette.tealDeep]} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+        <LinearGradient colors={[palette.navy700, palette.blueDeep]} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
           <Icon name="image-outline" size={32} color="rgba(255,255,255,0.6)" />
         </LinearGradient>
       )}

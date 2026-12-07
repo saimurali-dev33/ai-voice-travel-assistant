@@ -16,7 +16,7 @@ function Bar({ i, state }: { i: number; state: VoiceState }) {
     h.value = withDelay((i * 40) % 300, withRepeat(withTiming(peak, { duration: dur, easing: Easing.inOut(Easing.quad) }), -1, true));
   }, [state, i, h]);
   const st = useAnimatedStyle(() => ({ height: 8 + h.value * 64 }));
-  return <Animated.View style={[{ width: 4, borderRadius: 2, backgroundColor: state === 'speaking' ? palette.amber : palette.teal }, st]} />;
+  return <Animated.View style={[{ width: 4, borderRadius: 2, backgroundColor: state === 'speaking' ? palette.purple : palette.blue }, st]} />;
 }
 
 export function Waveform({ state }: { state: VoiceState }) {

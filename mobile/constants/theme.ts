@@ -1,15 +1,17 @@
+/** TripZen brand palette. */
 export const palette = {
-  navy950: '#070E1C',
-  navy900: '#0B1426',
-  navy800: '#111C33',
-  navy700: '#18253F',
-  navy600: '#22324F',
-  amber: '#F5A524',
-  amberSoft: '#FFC964',
-  teal: '#2DD4BF',
-  tealDeep: '#0F8F82',
-  white: '#FFFFFF',
-  ink: '#0B1426',
+  navy950: '#050816',
+  navy900: '#0B1020', // Midnight Navy
+  navy800: '#131A33',
+  navy700: '#1B2447',
+  navy600: '#27325C',
+  purple: '#8B5CF6', // Electric Purple
+  lavender: '#C4B5FD', // Soft Lavender
+  blue: '#38BDF8', // Neon Blue
+  blueDeep: '#0284C7',
+  white: '#F8FAFC', // Pure White
+  slate: '#94A3B8', // Slate Grey
+  ink: '#0B1020',
 };
 
 export interface Colors {
@@ -20,8 +22,8 @@ export interface Colors {
   text: string;
   textMuted: string;
   textOnAccent: string;
-  primary: string; // amber
-  secondary: string; // teal
+  primary: string; // purple
+  secondary: string; // blue
   danger: string;
   success: string;
   overlay: string;
@@ -33,11 +35,11 @@ export const darkColors: Colors = {
   surface: palette.navy800,
   surfaceAlt: palette.navy700,
   border: 'rgba(255,255,255,0.09)',
-  text: '#F4F6FB',
-  textMuted: '#A3AEC4', // 7.6:1 on navy900
-  textOnAccent: palette.ink,
-  primary: palette.amber,
-  secondary: palette.teal,
+  text: '#F8FAFC',
+  textMuted: '#94A3B8', // 7.1:1 on navy900
+  textOnAccent: '#FFFFFF',
+  primary: palette.purple,
+  secondary: palette.blue,
   danger: '#FF6B6B',
   success: '#4ADE80',
   overlay: 'rgba(7,14,28,0.72)',
@@ -45,15 +47,15 @@ export const darkColors: Colors = {
 };
 
 export const lightColors: Colors = {
-  background: '#F7F5F0',
+  background: '#F6F5FF',
   surface: '#FFFFFF',
-  surfaceAlt: '#EFEBE2',
-  border: 'rgba(11,20,38,0.10)',
-  text: '#0B1426',
+  surfaceAlt: '#EDEAFB',
+  border: 'rgba(11,16,32,0.10)',
+  text: '#0B1020',
   textMuted: '#4F5B72', // 6.5:1 on background
-  textOnAccent: palette.ink,
-  primary: '#C77700', // darker amber for contrast on light
-  secondary: '#0F8F82',
+  textOnAccent: '#FFFFFF',
+  primary: '#6D28D9', // deep purple, 7:1 with white
+  secondary: '#0369A1',
   danger: '#C62828',
   success: '#1B7F3B',
   overlay: 'rgba(11,20,38,0.5)',
