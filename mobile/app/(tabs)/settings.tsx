@@ -85,6 +85,8 @@ export default function Settings() {
           <Button label={t('common.openSettings')} variant="secondary" onPress={() => Linking.openSettings()} />
         </Group>
 
+        <Group title={t('app.name')}><Button label={t('settings.about')} variant="secondary" icon="information-circle-outline" onPress={() => router.push('/about')} /></Group>
+
         <Group title={t('settings.privacy')}><Text muted>{t('settings.privacyBody')}</Text><Button label={t('settings.clearData')} variant="ghost" onPress={clear} /></Group>
         <Group title={t('settings.aiUsage')}><Text muted>{t('settings.aiUsageBody')}</Text></Group>
         <Text variant="caption" muted style={{ textAlign: 'center' }}>{t('settings.version', { v: Constants.expoConfig?.version ?? '1.0.0' })}</Text>

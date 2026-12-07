@@ -17,9 +17,9 @@ import { useTheme } from '@/hooks/useTheme';
 type Slide = { key: 'welcome' | 's1' | 's2' | 's3'; icon?: IconName; colors: [string, string] };
 const SLIDES: Slide[] = [
   { key: 'welcome', colors: [palette.navy700, palette.navy950] },
-  { key: 's1', icon: 'map', colors: [palette.tealDeep, palette.navy800] },
-  { key: 's2', icon: 'mic', colors: [palette.amber, palette.navy800] },
-  { key: 's3', icon: 'language', colors: [palette.teal, palette.navy800] },
+  { key: 's1', icon: 'map', colors: [palette.blueDeep, palette.navy800] },
+  { key: 's2', icon: 'mic', colors: [palette.purple, palette.navy800] },
+  { key: 's3', icon: 'language', colors: [palette.blue, palette.navy800] },
 ];
 
 export default function Onboarding() {

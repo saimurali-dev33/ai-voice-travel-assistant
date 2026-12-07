@@ -6,7 +6,7 @@ export async function getJSON<T>(url: string, init: RequestInit = {}, timeoutMs 
   try {
     const res = await fetch(url, {
       ...init,
-      headers: { 'user-agent': process.env.PROVIDER_USER_AGENT || 'ExploreMateAI/0.1', accept: 'application/json', ...(init.headers ?? {}) },
+      headers: { 'user-agent': process.env.PROVIDER_USER_AGENT || 'TripZenAPI/0.1', accept: 'application/json', ...(init.headers ?? {}) },
       signal: ctrl.signal,
     });
     if (res.status === 429) throw new AppError('UPSTREAM', 'Data provider rate limit reached');
@@ -14,6 +14,8 @@ export async function getJSON<T>(url: string, init: RequestInit = {}, timeoutMs 
     return (await res.json()) as T;
   } catch (e) {
     if (e instanceof AppError) throw e;
-    throw new AppError('UPSTREAM', 'Data provider unreachable');
+    const err = e as Error & { cause?: { code?: string; message?: string } };
+    const why = err.name === 'AbortError' ? 'timeout' : (err.cause?.code ?? err.cause?.message ?? err.message ?? 'network').toString().slice(0, 60);
+    throw new AppError('UPSTREAM', `Data provider unreachable (${why})`);
   } finally { clearTimeout(t); }
 }

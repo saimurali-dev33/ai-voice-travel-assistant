@@ -1,7 +1,7 @@
 {
   "app": {
-    "name": "ExploreMate AI",
-    "tagline": "Your voice guide to the world"
+    "name": "TripZen",
+    "tagline": "Travel smarter. Feel lighter."
   },
   "common": {
     "retry": "Try again",
@@ -163,7 +163,8 @@
     "guest": "You're using the app as a guest.",
     "signOut": "Sign out",
     "deleteAccount": "Delete account",
-    "deleteConfirm": "This permanently deletes your account and all saved places. This can't be undone."
+    "deleteConfirm": "This permanently deletes your account and all saved places. This can't be undone.",
+    "about": "About TripZen"
   },
   "errors": {
     "network": "Can't reach the server. Check your connection and try again.",
@@ -192,5 +193,25 @@
     "why": "Sign in to keep your saved places private and available on any device. You can keep using the app as a guest.",
     "checkEmail": "Check your inbox and confirm your email, then sign in.",
     "fillAll": "Enter your email and a password."
+  },
+  "about": {
+    "title": "About TripZen",
+    "tagline": "Travel smarter. Feel lighter.",
+    "intro1": "TripZen is your AI-powered travel companion, designed to make exploring the world easier, smarter, and more enjoyable.",
+    "intro2": "We bring travel planning and AI technology together to help you discover destinations, explore new experiences, and organise your journeys through simple, natural conversations.",
+    "missionTitle": "Our mission",
+    "mission": "To simplify travel planning with intelligent technology and make every journey more enjoyable.",
+    "specialTitle": "What makes TripZen special",
+    "f1Title": "AI travel assistant",
+    "f1Body": "Get smart travel suggestions through AI-powered conversations.",
+    "f2Title": "Voice interaction",
+    "f2Body": "Plan your trips simply by speaking.",
+    "f3Title": "Smart recommendations",
+    "f3Body": "Discover destinations and experiences based on your interests.",
+    "f4Title": "Easy trip planning",
+    "f4Body": "Organise your travel ideas and plans in one place.",
+    "visionTitle": "Our vision",
+    "vision": "To make TripZen a trusted travel companion for people who want to explore the world with less planning and more excitement.",
+    "footer": "TripZen — Your journey. Your AI companion."
   }
 }

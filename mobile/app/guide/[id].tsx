@@ -47,18 +47,18 @@ function Guide({ place }: { place: Place }) {
         </View>
 
         <View style={{ alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.md }}>
-          <View style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: palette.navy700, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: g.state === 'speaking' ? palette.amber : palette.teal }}><Logo size={40} /></View>
+          <View style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: palette.navy700, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: g.state === 'speaking' ? palette.purple : palette.blue }}><Logo size={40} /></View>
           <Waveform state={g.state} />
           <Text color="#fff" accessibilityLiveRegion="polite" style={{ fontFamily: fonts.bodyMedium }}>{status}</Text>
         </View>
 
         {(noticeText || g.error) && (
           <View style={{ marginHorizontal: spacing.lg, padding: spacing.md, borderRadius: radius.md, backgroundColor: palette.navy700, flexDirection: 'row', gap: spacing.sm, alignItems: 'center' }} accessibilityLiveRegion="polite">
-            <Icon name="information-circle" color={palette.amberSoft} size={20} />
+            <Icon name="information-circle" color={palette.lavender} size={20} />
             <View style={{ flex: 1 }}>
               <Text variant="caption" color="#fff">{g.error ? t(g.error.i18nKey) : noticeText}</Text>
             </View>
-            {g.notice === 'micDenied' && <Pressable accessibilityRole="button" onPress={() => Linking.openSettings()} style={{ minHeight: 44, justifyContent: 'center' }}><Text variant="caption" color={palette.amber}>{t('common.openSettings')}</Text></Pressable>}
+            {g.notice === 'micDenied' && <Pressable accessibilityRole="button" onPress={() => Linking.openSettings()} style={{ minHeight: 44, justifyContent: 'center' }}><Text variant="caption" color={palette.purple}>{t('common.openSettings')}</Text></Pressable>}
           </View>
         )}
 

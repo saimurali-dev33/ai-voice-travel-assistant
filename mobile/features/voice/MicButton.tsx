@@ -14,8 +14,8 @@ export function MicButton({ state, onPress, label }: { state: VoiceState; onPres
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {}); onPress(); }}
       style={{ width: 96, height: 96, alignItems: 'center', justifyContent: 'center' }}>
-      <Animated.View style={[{ position: 'absolute', width: 96, height: 96, borderRadius: 48, backgroundColor: palette.amber }, ring]} />
-      <Animated.View style={{ width: 80, height: 80, borderRadius: 40, backgroundColor: palette.amber, alignItems: 'center', justifyContent: 'center' }}>
+      <Animated.View style={[{ position: 'absolute', width: 96, height: 96, borderRadius: 48, backgroundColor: palette.purple }, ring]} />
+      <Animated.View style={{ width: 80, height: 80, borderRadius: 40, backgroundColor: palette.purple, alignItems: 'center', justifyContent: 'center' }}>
         <Icon name={icon} size={34} color={palette.ink} />
       </Animated.View>
     </Pressable>

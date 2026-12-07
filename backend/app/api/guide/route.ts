@@ -32,14 +32,14 @@ export async function POST(req: Request) {
     const cacheable = messages.length === 1; // only first-turn / suggested questions are shared
 
     const generate = async () => {
-      if (supabaseConfigured()) {
-        const { data, error } = await db().rpc('increment_ai_usage', { p_device: dev, p_limit: limit });
-        if (!error) {
-          if (data === -1) throw new AppError('RATE_LIMITED', 'Daily guide limit reached', 3600);
-          remaining = Math.max(0, limit - (data as number));
-        }
+      // Usage counter and the (optional) OSM tag lookup are independent: run them together.
+      const usage = supabaseConfigured() ? db().rpc('increment_ai_usage', { p_device: dev, p_limit: limit }) : null;
+      const osmP = place.id.startsWith('osm:') ? locationProvider.lookup(place.id).catch(() => null) : Promise.resolve(null);
+      const [usageRes, osm] = await Promise.all([usage, osmP]);
+      if (usageRes && !usageRes.error) {
+        if (usageRes.data === -1) throw new AppError('RATE_LIMITED', 'Daily guide limit reached', 3600);
+        remaining = Math.max(0, limit - (usageRes.data as number));
       }
-      const osm = place.id.startsWith('osm:') ? await locationProvider.lookup(place.id).catch(() => null) : null;
       const wiki = await getWikiInfo({ name: place.name, lat: place.lat, lon: place.lon, lang: language, wikipediaTag: osm?.tags?.wikipedia });
       const system = buildSystemPrompt({ ...place, tags: osm?.tags, wiki, language });
       const reply = await geminiProvider.generate(system, messages);

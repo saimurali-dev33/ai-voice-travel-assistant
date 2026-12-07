@@ -35,7 +35,7 @@ export function PlaceMap({ places, user, center, selectedId, onSelect, interacti
         toolbarEnabled={false}
       >
         {places.map((p) => (
-          <Marker key={p.id} coordinate={{ latitude: p.lat, longitude: p.lon }} title={p.name} description={p.address} pinColor={p.id === selectedId ? palette.amber : palette.teal}
+          <Marker key={p.id} coordinate={{ latitude: p.lat, longitude: p.lon }} title={p.name} description={p.address} pinColor={p.id === selectedId ? palette.purple : palette.blue}
             onPress={() => onSelect?.(p)} tracksViewChanges={false} />
         ))}
       </MapView>

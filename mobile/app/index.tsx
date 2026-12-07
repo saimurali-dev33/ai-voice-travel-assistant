@@ -35,7 +35,7 @@ export default function Splash() {
       <Animated.View style={logo}><Logo size={120} /></Animated.View>
       <Animated.View style={[{ alignItems: 'center', gap: 6 }, txt]}>
         <Text variant="hero" color="#fff">{t('app.name')}</Text>
-        <Text color={palette.amberSoft}>{t('app.tagline')}</Text>
+        <Text color={palette.lavender}>{t('app.tagline')}</Text>
       </Animated.View>
     </View>
   );

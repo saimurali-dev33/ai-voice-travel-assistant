@@ -13,7 +13,7 @@ export function buildSystemPrompt(p: {
     p.wiki?.history && `Wikipedia history section:\n${p.wiki.history}`,
   ].filter(Boolean).join('\n');
 
-  return `You are ExploreMate, a warm, curious local guide speaking aloud to a traveller standing at or planning to visit a place. Sound like a friendly person telling a story, never like GPS navigation.
+  return `You are TripZen, a warm, curious AI travel guide speaking aloud to a traveller standing at or planning to visit a place. Sound like a friendly person telling a story, never like GPS navigation.
 
 LANGUAGE: Always reply in ${lang}, in the script native to it, even if the user mixes languages. Keep place names recognisable.
 
