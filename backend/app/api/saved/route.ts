@@ -11,7 +11,7 @@ export async function GET(req: Request) {
     const dev = await identity(req); const t = tableOf(new URL(req.url));
     const { data, error } = await db().from(t).select(`place, ${tsCol(t)}`).eq('device_id', dev).order(tsCol(t), { ascending: false }).limit(100);
     if (error) throw new AppError('UPSTREAM', error.message);
-    return ok({ items: (data ?? []).map((r: any) => ({ place: r.place, at: new Date(r[tsCol(t)]).getTime() })) });
+    return ok({ items: (data ?? []).map((r: Record<string, unknown>) => ({ place: r.place, at: new Date(r[tsCol(t)] as string).getTime() })) });
   } catch (e) { return fail(e); }
 }
 
