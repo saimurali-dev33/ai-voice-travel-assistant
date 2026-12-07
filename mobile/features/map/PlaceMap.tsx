@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
-import MapView, { Marker, PROVIDER_DEFAULT } from 'react-native-maps';
+import { Platform, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import MapView, { Marker, PROVIDER_DEFAULT, UrlTile } from 'react-native-maps';
 import { useTheme } from '@/hooks/useTheme';
 import type { Coords, Place } from '@/types';
 import { palette } from '@/constants/theme';
@@ -11,6 +11,9 @@ interface Props {
 }
 
 const delta = (zoom: number) => zoom;
+// Android's default provider is Google Maps, which draws an empty grey box (just a "Google" label) without an API key.
+// Draw key-free tiles ourselves so the map always shows.
+const ANDROID_TILES = (dark: boolean) => `https://basemaps.cartocdn.com/${dark ? 'dark_all' : 'rastertiles/voyager'}/{z}/{x}/{y}.png`;
 
 /** Map module boundary: swap react-native-maps for another SDK by changing only this file. */
 export function PlaceMap({ places, user, center, selectedId, onSelect, interactive = true, style, zoom = 0.04 }: Props) {
@@ -33,7 +36,9 @@ export function PlaceMap({ places, user, center, selectedId, onSelect, interacti
         initialRegion={target ? { latitude: target.lat, longitude: target.lon, latitudeDelta: delta(zoom), longitudeDelta: delta(zoom) } : { latitude: 20.5937, longitude: 78.9629, latitudeDelta: 25, longitudeDelta: 25 }}
         showsUserLocation={!!user} showsMyLocationButton={false} scrollEnabled={interactive} zoomEnabled={interactive} rotateEnabled={false} pitchEnabled={false}
         toolbarEnabled={false}
+        mapType={Platform.OS === 'android' ? 'none' : 'standard'}
       >
+        {Platform.OS === 'android' && <UrlTile urlTemplate={ANDROID_TILES(c.scheme === 'dark')} maximumZ={19} flipY={false} zIndex={-1} tileSize={256} />}
         {places.map((p) => (
           <Marker key={p.id} coordinate={{ latitude: p.lat, longitude: p.lon }} title={p.name} description={p.address} pinColor={p.id === selectedId ? palette.purple : palette.blue}
             onPress={() => onSelect?.(p)} tracksViewChanges={false} />
