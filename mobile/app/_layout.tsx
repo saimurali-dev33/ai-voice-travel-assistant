@@ -1,8 +1,9 @@
 import '@/localization';
 import { useEffect } from 'react';
-import { Stack } from 'expo-router';
+import { Stack, type ErrorBoundaryProps } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
+import { ScrollView, Text as RNText, Pressable } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useFonts, Fraunces_600SemiBold, Fraunces_700Bold } from '@expo-google-fonts/fraunces';
@@ -13,6 +14,21 @@ import { sync } from '@/services/sync';
 import { useAuth } from '@/store/auth';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
+
+/** Shown instead of a silent crash if a screen throws. Plain RN components only, so it can't fail itself. */
+export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  SplashScreen.hideAsync().catch(() => {});
+  return (
+    <ScrollView style={{ flex: 1, backgroundColor: '#0B1020' }} contentContainerStyle={{ padding: 24, paddingTop: 80, gap: 12 }}>
+      <RNText style={{ color: '#F8FAFC', fontSize: 22, fontWeight: '700' }}>Something went wrong</RNText>
+      <RNText selectable style={{ color: '#C4B5FD', fontSize: 14 }}>{String(error?.message ?? error)}</RNText>
+      <RNText selectable style={{ color: '#94A3B8', fontSize: 11 }}>{String(error?.stack ?? '').slice(0, 1500)}</RNText>
+      <Pressable onPress={retry} style={{ backgroundColor: '#8B5CF6', padding: 14, borderRadius: 12, alignItems: 'center', marginTop: 8 }}>
+        <RNText style={{ color: '#fff', fontWeight: '600' }}>Try again</RNText>
+      </Pressable>
+    </ScrollView>
+  );
+}
 
 export default function RootLayout() {
   const c = useTheme();
