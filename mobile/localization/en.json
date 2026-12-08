@@ -45,7 +45,8 @@
     "locationNeeded": "Turn on location to see attractions near you.",
     "enableLocation": "Enable location",
     "noNearby": "No attractions found nearby.",
-    "locating": "Finding your location…"
+    "locating": "Finding your location…",
+    "famous": "Famous places in India"
   },
   "categories": {
     "history": "History",
@@ -82,7 +83,9 @@
     "unverified": "Limited verified information",
     "viewDetails": "View details",
     "askAI": "Ask AI",
-    "openIn": "Open in Maps"
+    "openIn": "Open in Maps",
+    "weather": "Weather now",
+    "share": "Share"
   },
   "guide": {
     "idle": "Tap the mic and ask anything",

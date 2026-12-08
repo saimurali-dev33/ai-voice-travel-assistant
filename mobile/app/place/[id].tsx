@@ -1,10 +1,11 @@
 import { useEffect } from 'react';
-import { Linking, Pressable, ScrollView, View } from 'react-native';
+import { Linking, Pressable, ScrollView, Share, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { radius, spacing } from '@/constants/theme';
+import { WeatherCard } from '@/features/place/WeatherCard';
 import { PlaceMap } from '@/features/map/PlaceMap';
 import { PlaceRow } from '@/features/search/PlaceRow';
 import { PlaceImage } from '@/components/PlaceImage';
@@ -38,7 +39,7 @@ export default function PlaceDetails() {
   const saved = usePlaces((s) => (place ? s.saved.some((r) => r.place.id === place.id) : false));
   const toggleSaved = usePlaces((s) => s.toggleSaved);
 
-  const details = useAsync(place ? (sig) => placesApi.details(place.id, lang, place, sig).then((r) => r.place) : null, [place?.id, lang]);
+  const details = useAsync(place ? (sig) => placesApi.details(place.id, lang, place, sig).then((r) => r.place) : null, [place?.id, lang], place ? `details:${place.id}:${lang}` : null);
   const around = useAsync(place ? (sig) => placesApi.nearby({ lat: place.lat, lon: place.lon }, { lang, radius: 1500 }, sig).then((r) => r.results.filter((p) => p.id !== place.id)) : null, [place?.id, lang]);
 
   useEffect(() => { if (place) usePlaces.getState().addRecent(place); }, [place?.id]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -64,7 +65,8 @@ export default function PlaceDetails() {
             {dist && <Text variant="caption" color={c.secondary}>{dist}</Text>}
           </View>
 
-          <PlaceMap places={[place]} user={coords} center={place} interactive={false} zoom={0.02} style={{ height: 170, borderRadius: radius.lg }} />
+          <WeatherCard at={place} />
+          <PlaceMap places={[place]} user={coords} center={place} interactive={false} zoom={15} style={{ height: 170, borderRadius: radius.lg }} />
           <View style={{ flexDirection: 'row', gap: spacing.sm }}>
             <Button label={t('place.directions')} icon="navigate" variant="secondary" onPress={() => openDirections(place)} style={{ flex: 1 }} />
             <Button label={saved ? t('place.saved') : t('place.save')} icon={saved ? 'bookmark' : 'bookmark-outline'} variant={saved ? 'primary' : 'secondary'} onPress={() => toggleSaved(place)} style={{ flex: 1 }} />
@@ -98,6 +100,9 @@ export default function PlaceDetails() {
       </ScrollView>
 
       <View style={{ position: 'absolute', top: insets.top + spacing.sm, left: spacing.lg }}><IconButton icon="chevron-back" label={t('common.back')} onPress={() => router.back()} /></View>
+      <View style={{ position: 'absolute', top: insets.top + spacing.sm, right: spacing.lg }}>
+        <IconButton icon="share-social-outline" label={t('place.share')} onPress={() => Share.share({ message: `${place.name}${place.address ? ` — ${place.address}` : ''}\nhttps://www.google.com/maps/search/?api=1&query=${place.lat},${place.lon}\n— shared from TripZen` }).catch(() => {})} />
+      </View>
       <LinearGradient colors={['transparent', c.background]} style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: spacing.lg, paddingTop: spacing.xl, paddingBottom: insets.bottom + spacing.md }}>
         <Button label={t('place.startGuide')} icon="mic" onPress={() => openGuide(place)} />
       </LinearGradient>

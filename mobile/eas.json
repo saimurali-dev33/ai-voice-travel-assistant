@@ -15,7 +15,8 @@
       }
     },
     "production": {
-      "autoIncrement": true
+      "autoIncrement": true,
+      "channel": "production"
     },
     "preview": {
       "distribution": "internal",
@@ -24,7 +25,8 @@
       },
       "env": {
         "EXPO_PUBLIC_API_URL": "https://tripzen-api.vercel.app"
-      }
+      },
+      "channel": "preview"
     }
   }
 }

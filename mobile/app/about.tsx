@@ -63,6 +63,7 @@ export default function About() {
 
         <Text variant="bodyStrong" style={{ textAlign: 'center', color: c.primary }}>{t('about.footer')}</Text>
         <Text variant="caption" muted style={{ textAlign: 'center' }}>{t('settings.version', { v: Constants.expoConfig?.version ?? '1.0.0' })}</Text>
+        <Text variant="caption" muted style={{ textAlign: 'center' }}>Credits: place data © OpenStreetMap contributors and Wikipedia (text CC BY-SA, photos from Wikimedia Commons); map by Leaflet; weather by Open-Meteo.</Text>
         <Button label={t('common.close', { defaultValue: 'Close' })} variant="secondary" onPress={() => router.back()} />
       </ScrollView>
     </Screen>

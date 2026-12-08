@@ -69,7 +69,7 @@ const WIKI_GROUPS: Record<string, RegExp> = {
 async function wikiNearby(lat: number, lon: number, radius: number, group: string): Promise<Place[]> {
   const r = Math.min(Math.max(radius, 500), 10_000);
   const data = await getJSON<{ query?: { pages?: Record<string, { pageid: number; title: string; description?: string; coordinates?: { lat: number; lon: number }[]; thumbnail?: { source: string } }> } }>(
-    `https://en.wikipedia.org/w/api.php?action=query&format=json&generator=geosearch&ggscoord=${lat}%7C${lon}&ggsradius=${r}&ggslimit=50&prop=coordinates%7Cdescription%7Cpageimages&piprop=thumbnail&pithumbsize=400&colimit=50`, {}, 10_000);
+    `https://en.wikipedia.org/w/api.php?action=query&format=json&generator=geosearch&ggscoord=${lat}%7C${lon}&ggsradius=${r}&ggslimit=50&prop=coordinates%7Cdescription%7Cpageimages&piprop=thumbnail&pithumbsize=500&colimit=50`, {}, 10_000);
   const want = WIKI_GROUPS[group];
   const out: Place[] = [];
   for (const pg of Object.values(data.query?.pages ?? {})) {

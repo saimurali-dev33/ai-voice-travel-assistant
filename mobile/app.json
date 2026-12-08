@@ -91,6 +91,14 @@
         "projectId": "17d8ee30-8c7e-43ba-9290-0f5870984020"
       }
     },
-    "owner": "sai-murali"
+    "owner": "sai-murali",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/17d8ee30-8c7e-43ba-9290-0f5870984020",
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
+    }
   }
 }
