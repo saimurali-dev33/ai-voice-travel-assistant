@@ -2,7 +2,8 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { CATEGORIES } from '@/constants/categories';
-import { minTouch, radius, spacing } from '@/constants/theme';
+import { LinearGradient } from 'expo-linear-gradient';
+import { minTouch, palette, radius, spacing } from '@/constants/theme';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { FamousHero } from '@/features/home/FamousHero';
 import { Carousel } from '@/features/home/Carousel';
@@ -21,7 +22,6 @@ import { ErrorState } from '@/components/ui/StateViews';
 import { greetingKey } from '@/hooks/useGreeting';
 import { useAsync } from '@/hooks/useAsync';
 import { useLocation } from '@/hooks/useLocation';
-import { useOnline } from '@/hooks/useOnline';
 import { useTheme } from '@/hooks/useTheme';
 import { distanceKm } from '@/services/location';
 import { placesApi } from '@/services/places';
@@ -32,7 +32,7 @@ import { PlaceRow } from '@/features/search/PlaceRow';
 
 export default function Home() {
   const { t } = useTranslation(); const c = useTheme(); const lang = useSettings((s) => s.language);
-  const { coords, permission, request, locating } = useLocation(); const online = useOnline();
+  const { coords, permission, request, locating } = useLocation();
   const recent = usePlaces((s) => s.recent);
 
   // Rounded to ~1 km so repeat visits hit the same server/CDN cache entry; distances are recomputed from the exact position.
@@ -52,7 +52,6 @@ export default function Home() {
             <Text variant="hero">{t(greetingKey())}</Text>
             <Text muted>{t('home.subtitle')}</Text>
           </View>
-          {!online && <Text variant="caption" color={c.danger} accessibilityLiveRegion="polite">{t('common.offline')}</Text>}
           <View style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center' }}>
             <View style={{ flex: 1 }}><SearchBar onPress={() => router.push('/search')} /></View>
             <Pressable accessibilityRole="button" accessibilityLabel={t('home.useLocation')} onPress={() => (coords ? router.push('/nearby') : request())}
@@ -66,6 +65,16 @@ export default function Home() {
         <Animated.View entering={FadeInDown.duration(500)}>
           <SectionHeader title={t('home.famous')} />
           <FamousHero />
+        </Animated.View>
+
+        <Animated.View entering={FadeInDown.delay(80).duration(500)} style={{ paddingHorizontal: spacing.lg }}>
+          <Pressable accessibilityRole="button" accessibilityLabel={t('trip.banner')} onPress={() => router.push('/trip')}>
+            <LinearGradient colors={[palette.purple, palette.blueDeep]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ borderRadius: radius.lg, padding: spacing.lg, flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+              <Icon name="sparkles" size={28} color="#fff" />
+              <View style={{ flex: 1 }}><Text variant="heading" color="#fff">{t('trip.banner')}</Text><Text variant="caption" color="rgba(255,255,255,0.9)">{t('trip.bannerBody')}</Text></View>
+              <Icon name="chevron-forward" color="#fff" />
+            </LinearGradient>
+          </Pressable>
         </Animated.View>
 
         <Animated.View entering={FadeInDown.delay(120).duration(500)} style={{ paddingHorizontal: spacing.lg }}>

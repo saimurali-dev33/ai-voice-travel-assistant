@@ -72,6 +72,8 @@ export default function PlaceDetails() {
             <Button label={saved ? t('place.saved') : t('place.save')} icon={saved ? 'bookmark' : 'bookmark-outline'} variant={saved ? 'primary' : 'secondary'} onPress={() => toggleSaved(place)} style={{ flex: 1 }} />
           </View>
 
+          <Button label={t('trip.planHere')} icon="map-outline" variant="secondary" onPress={() => router.push({ pathname: '/trip', params: { dest: place.name, lat: String(place.lat), lon: String(place.lon) } })} />
+
           {details.loading ? <View style={{ gap: spacing.sm }}><Skeleton height={18} /><Skeleton height={18} width="90%" /><Skeleton height={18} width="70%" /></View> :
            details.error ? <ErrorState error={details.error} onRetry={details.reload} /> : d && (
             <>

@@ -29,6 +29,7 @@ interface Opts {
   body?: unknown;
   signal?: AbortSignal;
   retries?: number;
+  timeoutMs?: number;
 }
 
 export async function apiFetch<T>(path: string, opts: Opts = {}): Promise<T> {
@@ -41,7 +42,7 @@ export async function apiFetch<T>(path: string, opts: Opts = {}): Promise<T> {
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     if (attempt > 0) await sleep(400 * 2 ** (attempt - 1));
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), REQUEST_TIMEOUT_MS);
+    const timer = setTimeout(() => ctrl.abort(), opts.timeoutMs ?? REQUEST_TIMEOUT_MS);
     const onAbort = () => ctrl.abort();
     opts.signal?.addEventListener('abort', onAbort);
     try {

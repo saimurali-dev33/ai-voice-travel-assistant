@@ -32,3 +32,9 @@ export const placesApi = {
       retries: 0,
     }),
 };
+
+export interface TripRequest { destination: string; lat?: number; lon?: number; days: number; pace: 'relaxed' | 'balanced' | 'packed'; interests: string[]; language: LanguageCode }
+export const tripApi = {
+  plan: (r: TripRequest, signal?: AbortSignal) =>
+    apiFetch<{ plan: import('@/types').TripPlan }>('/api/trip', { method: 'POST', body: r, signal, retries: 0, timeoutMs: 58_000 }).then((x) => x.plan),
+};

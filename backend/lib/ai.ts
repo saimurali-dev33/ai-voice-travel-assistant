@@ -3,7 +3,8 @@ import { AppError } from './errors';
 
 export interface AiMessage { role: 'user' | 'assistant'; text: string }
 /** Provider abstraction so Gemini can be swapped later. */
-export interface AiProvider { generate(system: string, messages: AiMessage[]): Promise<string> }
+export interface GenerateOpts { maxTokens?: number; json?: boolean; attemptTimeoutMs?: number; totalMs?: number }
+export interface AiProvider { generate(system: string, messages: AiMessage[], opts?: GenerateOpts): Promise<string> }
 
 export const aiConfigured = () => !!process.env.GEMINI_API_KEY;
 
@@ -18,7 +19,8 @@ const isQuota = (msg: string) => /429|RESOURCE_EXHAUSTED|quota/i.test(msg);
 const isFallbackable = (msg: string) => isQuota(msg) || /abort|timeout|timed out|503|UNAVAILABLE|high demand|overloaded|404|NOT_FOUND|no longer available|500|INTERNAL/i.test(msg);
 
 export const geminiProvider: AiProvider = {
-  async generate(system, messages) {
+  async generate(system, messages, opts = {}) {
+    const started = Date.now();
     if (!process.env.GEMINI_API_KEY) throw new AppError('NOT_CONFIGURED', 'GEMINI_API_KEY is not set on the server.');
     const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
     const request = (model: string) => ai.models.generateContent({
@@ -26,13 +28,15 @@ export const geminiProvider: AiProvider = {
       contents: messages.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.text }] })),
       config: {
         systemInstruction: system,
-        maxOutputTokens: Number(process.env.GEMINI_MAX_OUTPUT_TOKENS) || 400,
+        maxOutputTokens: opts.maxTokens ?? (Number(process.env.GEMINI_MAX_OUTPUT_TOKENS) || 400),
+        ...(opts.json ? { responseMimeType: 'application/json' } : {}),
         temperature: 0.6,
-        abortSignal: AbortSignal.timeout(12_000), // an overloaded model must not stall the voice flow
+        abortSignal: AbortSignal.timeout(opts.attemptTimeoutMs ?? 12_000), // an overloaded model must not stall the voice flow
       },
     });
     let lastMsg = '';
     for (const model of modelChain()) {
+      if (opts.totalMs && Date.now() - started > opts.totalMs) break;
       try {
         const res = await request(model);
         const text = res.text?.trim();

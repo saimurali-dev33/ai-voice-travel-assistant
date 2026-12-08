@@ -55,6 +55,7 @@ export default function RootLayout() {
           <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
           <Stack.Screen name="place/[id]" options={{ animation: 'slide_from_right' }} />
           <Stack.Screen name="about" options={{ animation: 'slide_from_right' }} />
+          <Stack.Screen name="trip" options={{ animation: 'slide_from_right' }} />
           <Stack.Screen name="auth" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
           <Stack.Screen name="guide/[id]" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
         </Stack>

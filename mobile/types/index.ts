@@ -66,3 +66,9 @@ export type ApiErrorCode =
   | 'BAD_REQUEST'
   | 'UNAUTHORIZED'
   | 'UNKNOWN';
+
+export interface TripItem { time: string; title: string; description: string; area?: string | null }
+export interface TripDay { day: number; theme: string; items: TripItem[] }
+export interface TripPlan { title: string; summary: string; bestTime?: string | null; days: TripDay[]; tips: string[]; destination: string; days_count: number; grounded: boolean }
+export interface SavedTrip { id: string; createdAt: number; plan: TripPlan }
+export interface Collection { id: string; name: string; placeIds: string[] }
