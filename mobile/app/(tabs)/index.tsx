@@ -78,18 +78,21 @@ export default function Home() {
           </Pressable>
         </Animated.View>
 
-        <Animated.View entering={FadeInDown.delay(100).duration(500)} style={{ paddingHorizontal: spacing.lg, flexDirection: 'row', gap: spacing.md }}>
+        <Animated.View entering={FadeInDown.delay(100).duration(500)}>
+         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: spacing.lg, gap: spacing.md }}>
           {[
+            { icon: 'flag' as const, title: t('journey.title'), sub: t('journey.homeBody'), onPress: () => router.push('/journey') },
             { icon: 'briefcase' as const, title: t('toolkit.title'), sub: t('home.toolsBody'), onPress: () => router.push('/toolkit') },
             { icon: 'shuffle' as const, title: t('home.surprise'), sub: t('home.surpriseBody'), onPress: () => openPlace(famousToPlace(FAMOUS[Math.floor(Math.random() * FAMOUS.length)])) },
           ].map((q) => (
             <Pressable key={q.title} accessibilityRole="button" accessibilityLabel={q.title} onPress={q.onPress}
-              style={({ pressed }) => ({ flex: 1, backgroundColor: c.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: c.border, padding: spacing.md, gap: 4, opacity: pressed ? 0.9 : 1, transform: [{ scale: pressed ? 0.97 : 1 }] })}>
+              style={({ pressed }) => ({ width: 160, backgroundColor: c.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: c.border, padding: spacing.md, gap: 4, opacity: pressed ? 0.9 : 1, transform: [{ scale: pressed ? 0.97 : 1 }] })}>
               <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}><Icon name={q.icon} size={20} color={c.primary} /></View>
               <Text variant="bodyStrong" numberOfLines={1}>{q.title}</Text>
               <Text variant="caption" muted numberOfLines={2}>{q.sub}</Text>
             </Pressable>
           ))}
+         </ScrollView>
         </Animated.View>
 
         <Animated.View entering={FadeInDown.delay(120).duration(500)} style={{ paddingHorizontal: spacing.lg }}>

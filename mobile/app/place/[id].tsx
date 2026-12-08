@@ -26,6 +26,7 @@ import { openDirections, openGuide, openPlace } from '@/services/navigation';
 import { placesApi } from '@/services/places';
 import { useSettings } from '@/store/settings';
 import { usePlaces } from '@/store/places';
+import { useJourney } from '@/store/journey';
 import type { Place } from '@/types';
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -38,6 +39,7 @@ export default function PlaceDetails() {
   const place = useResolvedPlace(id); const { coords } = useLocation();
   const saved = usePlaces((s) => (place ? s.saved.some((r) => r.place.id === place.id) : false));
   const toggleSaved = usePlaces((s) => s.toggleSaved);
+  const visited = useJourney((s) => (place ? s.visited.some((v) => v.place.id === place.id) : false)); const toggleVisited = useJourney((s) => s.toggleVisited);
 
   const details = useAsync(place ? (sig) => placesApi.details(place.id, lang, place, sig).then((r) => r.place) : null, [place?.id, lang], place ? `details:${place.id}:${lang}` : null);
   const around = useAsync(place ? (sig) => placesApi.nearby({ lat: place.lat, lon: place.lon }, { lang, radius: 1500 }, sig).then((r) => r.results.filter((p) => p.id !== place.id)) : null, [place?.id, lang]);
@@ -72,7 +74,10 @@ export default function PlaceDetails() {
             <Button label={saved ? t('place.saved') : t('place.save')} icon={saved ? 'bookmark' : 'bookmark-outline'} variant={saved ? 'primary' : 'secondary'} onPress={() => toggleSaved(place)} style={{ flex: 1 }} />
           </View>
 
-          <Button label={t('trip.planHere')} icon="map-outline" variant="secondary" onPress={() => router.push({ pathname: '/trip', params: { dest: place.name, lat: String(place.lat), lon: String(place.lon) } })} />
+          <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+            <Button label={t('trip.planHere')} icon="map-outline" variant="secondary" style={{ flex: 1 }} onPress={() => router.push({ pathname: '/trip', params: { dest: place.name, lat: String(place.lat), lon: String(place.lon) } })} />
+            <Button label={visited ? t('journey.visitedBtn') : t('journey.markVisited')} icon={visited ? 'checkmark-circle' : 'flag-outline'} variant={visited ? 'primary' : 'secondary'} style={{ flex: 1 }} onPress={() => toggleVisited(place)} />
+          </View>
 
           {details.loading ? <View style={{ gap: spacing.sm }}><Skeleton height={18} /><Skeleton height={18} width="90%" /><Skeleton height={18} width="70%" /></View> :
            details.error ? <ErrorState error={details.error} onRetry={details.reload} /> : d && (
