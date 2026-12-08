@@ -15,7 +15,8 @@
     "away": "{{distance}} away",
     "offline": "You're offline. Showing saved information.",
     "openSettings": "Open settings",
-    "close": "Close"
+    "close": "Close",
+    "offlineBanner": "You are offline. Saved places and trips still work."
   },
   "onboarding": {
     "s1Title": "Discover interesting places",
@@ -46,7 +47,8 @@
     "enableLocation": "Enable location",
     "noNearby": "No attractions found nearby.",
     "locating": "Finding your location…",
-    "famous": "Famous places in India"
+    "famous": "Famous places in India",
+    "planTrip": "Plan a trip"
   },
   "categories": {
     "history": "History",
@@ -135,7 +137,20 @@
     "emptyBody": "Tap Save on a place to keep it here, even offline.",
     "recentEmpty": "Places you explore will show up here.",
     "remove": "Remove",
-    "reopen": "Reopen guide"
+    "reopen": "Reopen guide",
+    "collections": "Collections",
+    "all": "All",
+    "newCollection": "New collection",
+    "nameCollection": "Collection name",
+    "create": "Create",
+    "addTo": "Add to collection",
+    "done": "Done",
+    "deleteCollection": "Delete collection",
+    "deleteCollectionConfirm": "The places stay saved. Only the collection is removed.",
+    "emptyCollection": "Nothing in this collection yet",
+    "emptyCollectionBody": "Tap the folder icon on a saved place to add it.",
+    "noCollections": "No collections yet. Create one below.",
+    "offlineReady": "Available offline"
   },
   "settings": {
     "title": "Settings",
@@ -167,7 +182,15 @@
     "signOut": "Sign out",
     "deleteAccount": "Delete account",
     "deleteConfirm": "This permanently deletes your account and all saved places. This can't be undone.",
-    "about": "About TripZen"
+    "about": "About TripZen",
+    "update": "App updates",
+    "updateBody": "Get the latest version of TripZen without reinstalling.",
+    "updateCheck": "Check for updates",
+    "updateChecking": "Checking for updates…",
+    "updateDownloading": "Downloading the update… the app will restart.",
+    "updateLatest": "You have the latest version.",
+    "updateError": "Could not check for updates. Check your connection and try again.",
+    "updateUnsupported": "Updates are not available in this build."
   },
   "errors": {
     "network": "Can't reach the server. Check your connection and try again.",
@@ -216,5 +239,42 @@
     "visionTitle": "Our vision",
     "vision": "To make TripZen a trusted travel companion for people who want to explore the world with less planning and more excitement.",
     "footer": "TripZen — Your journey. Your AI companion."
+  },
+  "trip": {
+    "title": "Trip planner",
+    "yourTrip": "Your trip",
+    "subtitle": "Tell us where and for how long. TripZen will plan your days.",
+    "where": "Where to?",
+    "wherePlaceholder": "e.g. Jaipur, Kerala, Hampi",
+    "howLong": "How long?",
+    "daysUnit": "days",
+    "fewer": "Fewer days",
+    "more": "More days",
+    "pace": "Pace",
+    "relaxed": "Relaxed",
+    "balanced": "Balanced",
+    "packed": "Packed",
+    "interests": "Interests (optional)",
+    "generate": "Plan my trip",
+    "step1": "Picking the best spots…",
+    "step2": "Arranging your days…",
+    "step3": "Adding local tips…",
+    "step4": "Almost ready…",
+    "wait": "This can take up to 30 seconds.",
+    "bestTime": "Best time",
+    "save": "Save trip",
+    "saved": "Saved",
+    "day": "Day",
+    "openMaps": "Open in Maps",
+    "tips": "Good to know",
+    "disclaimer": "AI-made plan. Check opening hours and prices before you go.",
+    "newPlan": "Plan another trip",
+    "planHere": "Plan a trip here",
+    "banner": "Plan a trip",
+    "bannerBody": "Get a day-by-day itinerary made for you",
+    "myTrips": "Trips",
+    "noTrips": "No saved trips yet",
+    "noTripsBody": "Plan a trip and save it to read it offline.",
+    "delete": "Delete trip"
   }
 }

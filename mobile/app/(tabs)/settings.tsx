@@ -4,6 +4,7 @@ import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { radius, spacing } from '@/constants/theme';
+import { UpdateGroup } from '@/features/settings/UpdateGroup';
 import { LanguageSelector } from '@/components/LanguageSheet';
 import { Button } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Chip';
@@ -86,6 +87,8 @@ export default function Settings() {
         </Group>
 
         <Group title={t('app.name')}><Button label={t('settings.about')} variant="secondary" icon="information-circle-outline" onPress={() => router.push('/about')} /></Group>
+
+        <Group title={t('settings.update')}><UpdateGroup /></Group>
 
         <Group title={t('settings.privacy')}><Text muted>{t('settings.privacyBody')}</Text><Button label={t('settings.clearData')} variant="ghost" onPress={clear} /></Group>
         <Group title={t('settings.aiUsage')}><Text muted>{t('settings.aiUsageBody')}</Text></Group>
