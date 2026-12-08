@@ -19,6 +19,8 @@ export async function cached<T>(key: string, ttlSeconds: number, load: () => Pro
   }
 
   const value = await load();
+  // An empty result is often a transient upstream miss: remember it only briefly instead of for days.
+  if (value == null) ttlSeconds = Math.min(ttlSeconds, 600);
   mem.set(key, { v: value, exp: now + Math.min(ttlSeconds, 600) * 1000 });
   if (mem.size > 500) mem.delete(mem.keys().next().value!);
   if (supabaseConfigured()) {

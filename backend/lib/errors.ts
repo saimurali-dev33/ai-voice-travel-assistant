@@ -16,8 +16,9 @@ export function fail(e: unknown) {
   });
 }
 
+/** cacheSeconds > 0 marks a PUBLIC, non-personalised response: the Vercel edge may serve it to everyone (stale-while-revalidate keeps it instant). Never pass it for user data. */
 export const ok = (data: unknown, cacheSeconds = 0) =>
-  NextResponse.json(data, { headers: cacheSeconds ? { 'cache-control': `public, max-age=${cacheSeconds}` } : undefined });
+  NextResponse.json(data, { headers: cacheSeconds ? { 'cache-control': `public, max-age=${Math.min(cacheSeconds, 300)}, s-maxage=${cacheSeconds}, stale-while-revalidate=${cacheSeconds * 12}` } : undefined });
 
 /** Raw anonymous device id (guests). Prefer `identity()` in routes. */
 export function deviceId(req: Request): string {

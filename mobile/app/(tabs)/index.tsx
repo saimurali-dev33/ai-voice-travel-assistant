@@ -3,8 +3,11 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { CATEGORIES } from '@/constants/categories';
 import { minTouch, radius, spacing } from '@/constants/theme';
+import Animated, { FadeInDown } from 'react-native-reanimated';
+import { FamousHero } from '@/features/home/FamousHero';
 import { Carousel } from '@/features/home/Carousel';
 import { SectionHeader } from '@/features/home/SectionHeader';
+import { WeatherCard } from '@/features/place/WeatherCard';
 import { PlaceMap } from '@/features/map/PlaceMap';
 import { SearchBar } from '@/features/search/SearchBar';
 import { LanguageSelector } from '@/components/LanguageSheet';
@@ -20,6 +23,7 @@ import { useAsync } from '@/hooks/useAsync';
 import { useLocation } from '@/hooks/useLocation';
 import { useOnline } from '@/hooks/useOnline';
 import { useTheme } from '@/hooks/useTheme';
+import { distanceKm } from '@/services/location';
 import { placesApi } from '@/services/places';
 import { openPlace } from '@/services/navigation';
 import { useSettings } from '@/store/settings';
@@ -31,8 +35,10 @@ export default function Home() {
   const { coords, permission, request, locating } = useLocation(); const online = useOnline();
   const recent = usePlaces((s) => s.recent);
 
-  const nearby = useAsync((sig) => (coords ? placesApi.nearby(coords, { lang, radius: 3000, group: 'history' }, sig).then((r) => r.results.slice(0, 12)) : Promise.resolve([])), [coords?.lat.toFixed(2), coords?.lon.toFixed(2), lang]);
-  const popular = useAsync((sig) => placesApi.popular(lang, sig).then((r) => r.results), [lang]);
+  // Rounded to ~1 km so repeat visits hit the same server/CDN cache entry; distances are recomputed from the exact position.
+  const grid = coords ? { lat: +coords.lat.toFixed(2), lon: +coords.lon.toFixed(2) } : null;
+  const nearby = useAsync((sig) => (grid ? placesApi.nearby(grid, { lang, radius: 3000, group: 'history' }, sig).then((r) => r.results.slice(0, 12).map((p) => (coords ? { ...p, distanceKm: distanceKm(coords, p) } : p))) : Promise.resolve([])), [grid?.lat, grid?.lon, lang], grid ? `nearby:${grid.lat},${grid.lon}:${lang}` : null);
+  const popular = useAsync((sig) => placesApi.popular(lang, sig).then((r) => r.results), [lang], `popular:${lang}`);
 
   return (
     <Screen>
@@ -54,9 +60,15 @@ export default function Home() {
               <Icon name={locating ? 'hourglass' : 'locate'} color={c.textOnAccent} />
             </Pressable>
           </View>
+          {coords && <WeatherCard at={coords} />}
         </View>
 
-        <View style={{ paddingHorizontal: spacing.lg }}>
+        <Animated.View entering={FadeInDown.duration(500)}>
+          <SectionHeader title={t('home.famous')} />
+          <FamousHero />
+        </Animated.View>
+
+        <Animated.View entering={FadeInDown.delay(120).duration(500)} style={{ paddingHorizontal: spacing.lg }}>
           {coords ? (
             <Pressable accessibilityRole="button" accessibilityLabel={t('home.mapPreview')} onPress={() => router.push('/search')}>
               <View pointerEvents="none"><PlaceMap places={nearby.data ?? []} user={coords} center={coords} interactive={false} style={{ height: 170, borderRadius: radius.lg }} /></View>
@@ -67,28 +79,28 @@ export default function Home() {
               <Button label={t('home.enableLocation')} icon="locate" onPress={request} variant="secondary" />
             </View>
           )}
-        </View>
+        </Animated.View>
 
-        <View>
+        <Animated.View entering={FadeInDown.delay(200).duration(500)}>
           <SectionHeader title={t('home.categories')} />
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: spacing.lg, gap: spacing.sm }}>
             {CATEGORIES.map((cat) => <Chip key={cat.id} icon={cat.icon} label={t(`categories.${cat.id}`)} onPress={() => router.push({ pathname: '/nearby', params: { group: cat.id } })} />)}
           </ScrollView>
-        </View>
+        </Animated.View>
 
         {coords && (
-          <View>
+          <Animated.View entering={FadeInDown.delay(260).duration(500)}>
             <SectionHeader title={t('home.nearby')} />
             {nearby.error ? <ErrorState error={nearby.error} onRetry={nearby.reload} /> :
               !nearby.loading && !nearby.data?.length ? <Text muted style={{ paddingHorizontal: spacing.lg }}>{t('home.noNearby')}</Text> :
-              <Carousel places={nearby.data ?? []} loading={nearby.loading} enrich />}
-          </View>
+              <Carousel places={nearby.data ?? []} loading={nearby.loading && !nearby.data} enrich />}
+          </Animated.View>
         )}
 
-        <View>
+        <Animated.View entering={FadeInDown.delay(320).duration(500)}>
           <SectionHeader title={t('home.popular')} />
-          {popular.error ? <ErrorState error={popular.error} onRetry={popular.reload} /> : <Carousel places={popular.data ?? []} loading={popular.loading} />}
-        </View>
+          {popular.error ? <ErrorState error={popular.error} onRetry={popular.reload} /> : <Carousel places={popular.data ?? []} loading={popular.loading && !popular.data} />}
+        </Animated.View>
 
         {recent.length > 0 && (
           <View style={{ paddingHorizontal: spacing.lg }}>
