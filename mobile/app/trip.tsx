@@ -141,6 +141,9 @@ export default function Trip() {
             <View style={{ gap: spacing.sm }}>
               <Text variant="label" muted>{t('trip.where').toUpperCase()}</Text>
               <TextInput accessibilityLabel={t('trip.where')} value={dest} onChangeText={setDest} placeholder={t('trip.wherePlaceholder')} placeholderTextColor={c.textMuted} style={field} returnKeyType="done" />
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm }} keyboardShouldPersistTaps="handled">
+                {['Jaipur', 'Goa', 'Kerala', 'Hampi', 'Varanasi', 'Mysuru', 'Leh Ladakh'].map((d) => <Chip key={d} label={d} selected={dest.trim().toLowerCase() === d.toLowerCase()} onPress={() => setDest(d)} />)}
+              </ScrollView>
             </View>
             <View style={{ gap: spacing.sm }}>
               <Text variant="label" muted>{t('trip.howLong').toUpperCase()}</Text>

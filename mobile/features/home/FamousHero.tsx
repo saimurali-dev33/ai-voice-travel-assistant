@@ -21,7 +21,7 @@ function Card({ f, i, x, w, h }: { f: Famous; i: number; x: SharedValue<number>;
   }));
   return (
     <Animated.View style={[{ width: w, height: h, borderRadius: radius.xl, overflow: 'hidden', backgroundColor: palette.navy700 }, card]}>
-      <Pressable accessibilityRole="button" accessibilityLabel={`${f.name}, ${f.region}`} onPress={() => openPlace(famousToPlace(f))} style={{ flex: 1 }}>
+      <Pressable accessibilityRole="button" accessibilityLabel={`${f.name}, ${f.region}`} onPress={() => openPlace(famousToPlace(f))} style={({ pressed }) => ({ flex: 1, opacity: pressed ? 0.92 : 1 })}>
         <Animated.View style={[{ ...{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 } }, photo]}>
           <Image source={f.image} style={{ flex: 1 }} contentFit="cover" />
         </Animated.View>

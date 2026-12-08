@@ -13,7 +13,7 @@ export function PlaceCard({ place, onPress, width = 220 }: { place: Place; onPre
   const { t } = useTranslation(); const c = useTheme(); const dist = formatDistance(place.distanceKm, t);
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={`${place.name}. ${place.category}. ${dist ?? ''}`} onPress={onPress}
-      style={({ pressed }) => [{ width, height: 260, borderRadius: radius.lg, overflow: 'hidden', borderWidth: 1, borderColor: c.border, opacity: pressed ? 0.9 : 1 }, shadow.card]}>
+      style={({ pressed }) => [{ width, height: 260, borderRadius: radius.lg, overflow: 'hidden', borderWidth: 1, borderColor: c.border, opacity: pressed ? 0.92 : 1, transform: [{ scale: pressed ? 0.97 : 1 }] }, shadow.card]}>
       <PlaceImage uri={place.imageUrl} style={{ flex: 1 }} />
       <LinearGradient colors={['transparent', 'rgba(7,14,28,0.92)']} style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: spacing.lg, paddingTop: 60 }}>
         <Text variant="heading" color="#fff" numberOfLines={2}>{place.name}</Text>

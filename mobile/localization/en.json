@@ -36,7 +36,7 @@
     "evening": "Good evening",
     "night": "Good night",
     "subtitle": "Where will curiosity take you today?",
-    "searchPlaceholder": "Where do you want to explore?",
+    "searchPlaceholder": "Search places, cities…",
     "useLocation": "Use my current location",
     "nearby": "Nearby attractions",
     "popular": "Popular destinations",
@@ -48,7 +48,10 @@
     "noNearby": "No attractions found nearby.",
     "locating": "Finding your location…",
     "famous": "Famous places in India",
-    "planTrip": "Plan a trip"
+    "planTrip": "Plan a trip",
+    "surprise": "Surprise me",
+    "surpriseBody": "Open a random famous place",
+    "toolsBody": "Phrases, SOS, currency, packing"
   },
   "categories": {
     "history": "History",
@@ -276,5 +279,34 @@
     "noTrips": "No saved trips yet",
     "noTripsBody": "Plan a trip and save it to read it offline.",
     "delete": "Delete trip"
+  },
+  "toolkit": {
+    "title": "Travel toolkit",
+    "phrases": "Phrases",
+    "emergency": "Emergency",
+    "currency": "Currency",
+    "packing": "Packing",
+    "speak": "Speak",
+    "phraseNote": "Basic everyday phrases. Tap the speaker to hear them. Ask a local if unsure.",
+    "emergencyNote": "Tap a number to call. Numbers are for India.",
+    "em_all": "All emergencies",
+    "em_police": "Police",
+    "em_ambulance": "Ambulance",
+    "em_fire": "Fire",
+    "em_women": "Women helpline",
+    "em_tourist": "Tourist helpline",
+    "youHave": "You have",
+    "inRupees": "That is about",
+    "amount": "Amount",
+    "ratesError": "Could not load live rates. Connect once to save them.",
+    "fxNote": "Rates from Frankfurter (European Central Bank data). The last rates are saved for offline use.",
+    "packed": "{{done}} of {{total}} packed",
+    "addItem": "Add an item",
+    "removeItem": "Remove item",
+    "resetList": "Reset list",
+    "title2": "Tools",
+    "surprise": "Surprise me",
+    "surpriseBody": "Open a random famous place",
+    "toolsBody": "Phrases, emergency numbers, currency, packing"
   }
 }
