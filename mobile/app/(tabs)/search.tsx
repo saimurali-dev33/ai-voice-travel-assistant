@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { FlatList, KeyboardAvoidingView, Platform, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { FAMOUS, famousToPlace } from '@/constants/famous';
 import { spacing } from '@/constants/theme';
 import { PlaceMap } from '@/features/map/PlaceMap';
 import { PlacePreview } from '@/features/place/PlacePreview';
@@ -18,21 +19,36 @@ import { distanceKm } from '@/services/location';
 import { openPlace } from '@/services/navigation';
 import { placesApi } from '@/services/places';
 import { useSettings } from '@/store/settings';
+import { usePlaces } from '@/store/places';
 import type { Place } from '@/types';
 
 export default function SearchScreen() {
   const { t } = useTranslation(); const lang = useSettings((s) => s.language);
   const { coords } = useLocation();
   const [q, setQ] = useState(''); const [view, setView] = useState<'list' | 'map'>('list'); const [selected, setSelected] = useState<Place | null>(null);
-  const dq = useDebounce(q.trim(), 350);
+  const dq = useDebounce(q.trim(), 200);
   const searching = dq.length >= 2;
 
-  const search = useAsync(searching ? (sig) => placesApi.search(dq, lang, coords, sig).then((r) => r.results) : null, [dq, lang, searching]);
+  const search = useAsync(searching ? (sig) => placesApi.search(dq, lang, coords, sig).then((r) => r.results) : null, [dq, lang, searching], searching ? `search:${lang}:${dq.toLowerCase()}` : null);
   const nearby = useAsync(!searching && coords ? (sig) => placesApi.nearby(coords, { lang, radius: 2000 }, sig).then((r) => r.results) : null, [searching, coords?.lat.toFixed(2), coords?.lon.toFixed(2), lang]);
 
+  // Instant local matches (famous, saved, recent) appear while the network search is still running.
+  const saved = usePlaces((st) => st.saved); const recent = usePlaces((st) => st.recent);
+  const local = useMemo(() => {
+    const n = q.trim().toLowerCase(); if (n.length < 2) return [] as Place[];
+    const pool: Place[] = [...saved.map((r) => r.place), ...recent.map((r) => r.place), ...FAMOUS.map(famousToPlace)];
+    const seen = new Set<string>();
+    return pool.filter((p) => (`${p.name} ${p.address}`.toLowerCase().includes(n)) && !seen.has(p.name.toLowerCase()) && !!seen.add(p.name.toLowerCase())).slice(0, 5);
+  }, [q, saved, recent]);
+
   const raw = searching ? search.data : nearby.data;
-  const places = useMemo(() => (raw ?? []).map((p) => (p.distanceKm == null && coords ? { ...p, distanceKm: distanceKm(coords, p) } : p)), [raw, coords]);
+  const places = useMemo(() => {
+    const net = raw ?? [];
+    const merged = searching ? [...local, ...net.filter((p) => !local.some((l) => l.name.toLowerCase() === p.name.toLowerCase()))] : net;
+    return merged.map((p) => (p.distanceKm == null && coords ? { ...p, distanceKm: distanceKm(coords, p) } : p));
+  }, [raw, coords, local, searching]);
   const state = searching ? search : nearby;
+  const showSkeleton = state.loading && !places.length;
 
   return (
     <Screen>
@@ -45,9 +61,9 @@ export default function SearchScreen() {
           </View>
         </View>
 
-        {state.loading ? (
+        {showSkeleton ? (
           <View style={{ padding: spacing.lg, gap: spacing.lg }}>{[0, 1, 2, 3].map((i) => <Skeleton key={i} height={52} r={14} />)}</View>
-        ) : state.error ? <ErrorState error={state.error} onRetry={state.reload} /> :
+        ) : state.error && !places.length ? <ErrorState error={state.error} onRetry={state.reload} /> :
         !places.length ? (
           searching ? <EmptyState icon="search-outline" title={t('search.noResults', { query: dq })} body={t('search.noResultsHint')} /> : <EmptyState icon="compass-outline" title={t('search.startTyping')} />
         ) : view === 'list' ? (
