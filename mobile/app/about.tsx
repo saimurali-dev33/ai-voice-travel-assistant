@@ -2,6 +2,7 @@ import { ScrollView, View } from 'react-native';
 import { router } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
+import * as Updates from 'expo-updates';
 import Constants from 'expo-constants';
 import { palette, radius, spacing } from '@/constants/theme';
 import { Button } from '@/components/ui/Button';
@@ -62,7 +63,7 @@ export default function About() {
         </View>
 
         <Text variant="bodyStrong" style={{ textAlign: 'center', color: c.primary }}>{t('about.footer')}</Text>
-        <Text variant="caption" muted style={{ textAlign: 'center' }}>{t('settings.version', { v: Constants.expoConfig?.version ?? '1.0.0' })}</Text>
+        <Text variant="caption" muted style={{ textAlign: 'center' }}>{t('settings.version', { v: Constants.expoConfig?.version ?? '1.0.0' })} · {Updates.updateId ? `update ${Updates.updateId.slice(0, 8)}` : 'built-in'}</Text>
         <Text variant="caption" muted style={{ textAlign: 'center' }}>Credits: place data © OpenStreetMap contributors and Wikipedia (text CC BY-SA, photos from Wikimedia Commons); map by Leaflet; weather by Open-Meteo.</Text>
         <Button label={t('common.close', { defaultValue: 'Close' })} variant="secondary" onPress={() => router.back()} />
       </ScrollView>
