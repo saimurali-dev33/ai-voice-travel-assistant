@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, View, type StyleProp, type ViewStyle } from 'react-native';
-import { WebView, type WebViewMessageEvent } from 'react-native-webview';
+import type { WebViewMessageEvent } from 'react-native-webview';
 import type { ComponentType } from 'react';
 import { useTheme } from '@/hooks/useTheme';
 import { palette } from '@/constants/theme';
+import { Text } from '@/components/ui/Text';
 import { buildMapHtml } from './mapHtml';
 import type { Coords, Place } from '@/types';
 
@@ -14,7 +15,9 @@ interface Props {
 
 const HTML = buildMapHtml();
 // react-native-webview's published props type intersects to `never` under this TS version; type it loosely at the boundary.
-const Web = WebView as unknown as ComponentType<Record<string, unknown>>;
+// Loaded defensively: an app binary built before the map engine existed lacks the native module, and must not crash on import.
+let Web: ComponentType<Record<string, unknown>> | null = null;
+try { Web = (require('react-native-webview') as { WebView: unknown }).WebView as ComponentType<Record<string, unknown>>; } catch { Web = null; }
 
 /**
  * Map module boundary. Uses Leaflet with free OpenStreetMap-based tiles inside a WebView, so it works
@@ -40,6 +43,7 @@ export function PlaceMap({ places, user, center, selectedId, onSelect, interacti
     } catch { /* ignore */ }
   }, [places, onSelect]);
 
+  if (!Web) return <View style={[{ backgroundColor: c.surface, alignItems: 'center', justifyContent: 'center' }, style]}><Text muted variant="caption">Map needs the latest app version</Text></View>;
   return (
     <View style={[{ overflow: 'hidden', backgroundColor: c.surface }, style]} accessibilityLabel="Map">
       <Web ref={ref} source={html} originWhitelist={['*']} onMessage={onMessage} javaScriptEnabled domStorageEnabled
